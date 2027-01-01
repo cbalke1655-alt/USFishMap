@@ -31,6 +31,9 @@ targets:
     dependencies:
       - sdk: MapKit.framework
       - sdk: CoreLocation.framework
+      - sdk: Vision.framework
+      - sdk: ARKit.framework
+      - sdk: SceneKit.framework
 
 schemes:
   USFishMap:

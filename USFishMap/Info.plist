@@ -22,8 +22,12 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>US FishMap uses your camera to photograph fish for species identification and to measure fish length with the live AR tape measure.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>US FishMap uses your GPS location on the water to display nautical depth charts, water depth, local lakes and oceans, fishing conditions, distance from the closest city, and emergency coordinates.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>US FishMap accesses your photo library so you can select fish photos for species identification, measurement, and catch logs.</string>
 	<key>UILaunchScreen</key>
 	<dict/>
 	<key>UISupportedInterfaceOrientations</key>

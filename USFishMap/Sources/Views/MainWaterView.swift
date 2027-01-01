@@ -7,6 +7,7 @@ struct MainWaterView: View {
     @State private var showConditionsSheet = false
     @State private var showPinSheet = false
     @State private var showEmergencySheet = false
+    @State private var showFishIDSheet = false
 
     var body: some View {
         ZStack {
@@ -37,6 +38,10 @@ struct MainWaterView: View {
         .sheet(isPresented: $showEmergencySheet) {
             MarineEmergencySheet(state: state)
                 .presentationDetents([.medium, .large])
+        }
+        .sheet(isPresented: $showFishIDSheet) {
+            FishIDAndMeasureSheet(state: state)
+                .presentationDetents([.large])
         }
         .onAppear {
             state.start()
@@ -287,9 +292,17 @@ struct MainWaterView: View {
                     }
 
                     hudButton(
-                        icon: "mappin.circle.fill",
-                        label: "Pin",
+                        icon: "camera.viewfinder",
+                        label: "Fish ID",
                         tint: .green
+                    ) {
+                        showFishIDSheet = true
+                    }
+
+                    hudButton(
+                        icon: "mappin.circle.fill",
+                        label: "Log",
+                        tint: .orange
                     ) {
                         showPinSheet = true
                     }

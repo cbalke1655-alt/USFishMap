@@ -2,6 +2,7 @@ import Combine
 import CoreLocation
 import Foundation
 import MapKit
+import UIKit
 
 @MainActor
 final class FishingAppState: NSObject, ObservableObject {
@@ -293,15 +294,28 @@ final class FishingAppState: NSObject, ObservableObject {
 
     // MARK: - Fishing Waypoints & Catch Log Persistence
 
-    func addSpotPin(kind: FishingPinKind, title: String, species: String, notes: String, at coordinate: CLLocationCoordinate2D? = nil) {
+    func addSpotPin(
+        kind: FishingPinKind,
+        title: String,
+        species: String,
+        notes: String,
+        lengthInches: Double? = nil,
+        estimatedWeightLbs: Double? = nil,
+        photo: UIImage? = nil,
+        at coordinate: CLLocationCoordinate2D? = nil
+    ) {
         let coord = coordinate ?? tappedDepth.map { CLLocationCoordinate2D(latitude: $0.latitude, longitude: $0.longitude) } ?? activeCoordinate
         let depthFt = tappedDepth?.depthFeet ?? currentDepth?.depthFeet
         let cleanTitle = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        let savedPhoto = photo.flatMap { CatchPhotoStore.save($0) }
         let pin = FishingSpotPin(
             kind: kind,
             title: cleanTitle.isEmpty ? kind.rawValue : cleanTitle,
             species: species.trimmingCharacters(in: .whitespacesAndNewlines),
             depthFeet: depthFt,
+            lengthInches: lengthInches,
+            estimatedWeightLbs: estimatedWeightLbs,
+            photoFilename: savedPhoto,
             notes: notes.trimmingCharacters(in: .whitespacesAndNewlines),
             coordinate: coord
         )

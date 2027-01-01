@@ -211,6 +211,9 @@ struct FishingSpotPin: Identifiable, Codable, Equatable {
     var title: String
     var species: String
     var depthFeet: Double?
+    var lengthInches: Double?
+    var estimatedWeightLbs: Double?
+    var photoFilename: String?
     var notes: String
     var latitude: Double
     var longitude: Double
@@ -222,6 +225,9 @@ struct FishingSpotPin: Identifiable, Codable, Equatable {
         title: String,
         species: String = "",
         depthFeet: Double? = nil,
+        lengthInches: Double? = nil,
+        estimatedWeightLbs: Double? = nil,
+        photoFilename: String? = nil,
         notes: String = "",
         coordinate: CLLocationCoordinate2D,
         createdAt: Date = Date()
@@ -231,6 +237,9 @@ struct FishingSpotPin: Identifiable, Codable, Equatable {
         self.title = title
         self.species = species
         self.depthFeet = depthFeet
+        self.lengthInches = lengthInches
+        self.estimatedWeightLbs = estimatedWeightLbs
+        self.photoFilename = photoFilename
         self.notes = notes
         self.latitude = coordinate.latitude
         self.longitude = coordinate.longitude

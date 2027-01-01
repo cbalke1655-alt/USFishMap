@@ -53,10 +53,18 @@ struct SpotPinSheet: View {
                     Section("Saved Waypoints & Catch Log (\(state.spotPins.count))") {
                         ForEach(state.spotPins) { pin in
                             HStack(spacing: 12) {
-                                Image(systemName: pin.kind.symbolName)
-                                    .foregroundStyle(pin.kind.swiftUIColor)
-                                    .font(.title3)
-                                    .frame(width: 26)
+                                if let thumb = CatchPhotoStore.load(filename: pin.photoFilename) {
+                                    Image(uiImage: thumb)
+                                        .resizable()
+                                        .scaledToFill()
+                                        .frame(width: 48, height: 48)
+                                        .clipShape(RoundedRectangle(cornerRadius: 8))
+                                } else {
+                                    Image(systemName: pin.kind.symbolName)
+                                        .foregroundStyle(pin.kind.swiftUIColor)
+                                        .font(.title3)
+                                        .frame(width: 28)
+                                }
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(pin.title)
                                         .font(.headline)
@@ -65,6 +73,16 @@ struct SpotPinSheet: View {
                                             Text(pin.species)
                                                 .font(.caption.bold())
                                                 .foregroundStyle(.green)
+                                        }
+                                        if let len = pin.lengthInches {
+                                            Text(String(format: "%.1f\"", len))
+                                                .font(.caption.bold())
+                                                .foregroundStyle(.yellow)
+                                        }
+                                        if let wt = pin.estimatedWeightLbs {
+                                            Text(String(format: "~%.1f lb", wt))
+                                                .font(.caption.bold())
+                                                .foregroundStyle(.orange)
                                         }
                                         if let ft = pin.depthFeet {
                                             Text(String(format: "%.1f ft", ft))
