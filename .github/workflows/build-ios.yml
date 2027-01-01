@@ -1,0 +1,51 @@
+name: Build US FishMap iOS App
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15-intel
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen (Fast Prebuilt Binary)
+        run: |
+          if curl -fsSL https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip -o /tmp/xcodegen.zip; then
+            unzip -q /tmp/xcodegen.zip -d /tmp/xcodegen-pkg
+            echo "/tmp/xcodegen-pkg/xcodegen/bin" >> $GITHUB_PATH
+          else
+            brew install xcodegen
+          fi
+
+      - name: Generate Xcode Project
+        run: xcodegen generate
+
+      - name: Build USFishMap .ipa
+        run: |
+          xcodebuild \
+            -project USFishMap.xcodeproj \
+            -scheme USFishMap \
+            -destination 'generic/platform=iOS' \
+            -configuration Release \
+            -derivedDataPath build \
+            DEVELOPMENT_TEAM="" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+          rm -rf Payload
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/USFishMap.app Payload/
+          zip -r USFishMap.ipa Payload
+
+      - name: Upload USFishMap .ipa
+        uses: actions/upload-artifact@v4
+        with:
+          name: USFishMap-ipa
+          path: USFishMap.ipa
