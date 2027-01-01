@@ -1,3 +1,4 @@
+import CoreLocation
 import Foundation
 
 /// Built-in reference catalog covering US Ocean Coasts, Bays, all 5 Great Lakes,
